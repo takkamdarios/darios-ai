@@ -86,7 +86,7 @@ if ($remoteExists) {
 } else {
     gh repo create $RepoName `
         --private `
-        --description "DARIOS AI — The Wanderer Above the Sea of Data. Privacy-first local AI desktop assistant." `
+        --description "DARIOS AI - The Wanderer Above the Sea of Data. Privacy-first local AI desktop assistant." `
         --source=. `
         --remote=origin `
         --disable-wiki
@@ -159,7 +159,7 @@ $mainProtection = @{
 try {
     Invoke-GhJsonApi -Endpoint "repos/$FullRepo/branches/main/protection" -Method PUT -Body $mainProtection
 } catch {
-    Write-Host "Full main protection failed — trying simplified rules..." -ForegroundColor Yellow
+    Write-Host "Full main protection failed - trying simplified rules..." -ForegroundColor Yellow
     $simpleMain = @{
         required_pull_request_reviews = @{
             required_approving_review_count = 1
@@ -193,7 +193,7 @@ $developProtection = @{
 try {
     Invoke-GhJsonApi -Endpoint "repos/$FullRepo/branches/develop/protection" -Method PUT -Body $developProtection
 } catch {
-    Write-Host "Full develop protection failed — trying simplified rules..." -ForegroundColor Yellow
+    Write-Host "Full develop protection failed - trying simplified rules..." -ForegroundColor Yellow
     $simpleDevelop = @{
         required_pull_request_reviews = @{ required_approving_review_count = 0 }
         enforce_admins = $false
