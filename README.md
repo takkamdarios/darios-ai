@@ -85,23 +85,40 @@ See [docs/CHARACTERS.md](docs/CHARACTERS.md) for personality and feature details
 
 ```powershell
 # Clone the repository
-git clone https://github.com/YOUR_USERNAME/darios-ai.git
+git clone https://github.com/takkamdarios/darios-ai.git
 cd darios-ai
 
-# Start Docker services
-docker compose -f docker/docker-compose.yml up -d
+# Start everything (Docker + backend + UI)
+.\scripts\start-darios.ps1
+```
 
-# Backend (FastAPI)
+Or run components separately:
+
+```powershell
+# Docker services (Ollama, Chroma, Postgres, Redis)
+docker compose -f docker/docker-compose.yml up -d
+ollama pull llama3.2
+
+# Backend
 cd backend
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-uvicorn app.main:app --reload
+uvicorn app.main:app --reload --port 8000
 
-# Desktop (Tauri/Electron — see desktop/README.md)
-cd ../desktop
+# Desktop UI (new terminal)
+cd desktop
 npm install
 npm run dev
+# Open http://localhost:5173
+```
+
+Production build (backend serves the built UI):
+
+```powershell
+cd desktop && npm run build
+cd ../backend && uvicorn app.main:app --port 8000
+# Open http://localhost:8000
 ```
 
 ---
