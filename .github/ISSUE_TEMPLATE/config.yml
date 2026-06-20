@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: DARIOS AI Documentation
-    url: https://github.com/YOUR_USERNAME/darios-ai/tree/develop/docs
+    url: https://github.com/takkamdarios/darios-ai/tree/develop/docs
     about: Architecture, characters, MVP roadmap, and visual identity
   - name: Security Policy
-    url: https://github.com/YOUR_USERNAME/darios-ai/blob/main/SECURITY.md
+    url: https://github.com/takkamdarios/darios-ai/blob/main/SECURITY.md
     about: Report vulnerabilities responsibly
