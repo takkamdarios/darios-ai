@@ -118,16 +118,21 @@ gh repo edit $FullRepo `
     --add-topic "voice-assistant" `
     --add-topic "darios-ai"
 
-# --- Update CODEOWNERS with actual username ---
-$codeownersPath = ".github/CODEOWNERS"
-if (Test-Path $codeownersPath) {
-    $content = Get-Content $codeownersPath -Raw
-    if ($content -match 'YOUR_GITHUB_USERNAME') {
-        $content -replace '@YOUR_GITHUB_USERNAME', "@$Owner" | Set-Content $codeownersPath -NoNewline
-        git add $codeownersPath
-        git commit -m "chore: set CODEOWNERS to @$Owner"
-        if (-not $SkipPush) { git push origin main }
+# --- Replace placeholder username in .github/ templates ---
+$placeholderFiles = Get-ChildItem -Path ".github" -Recurse -File -Include "*.yml", "*.yaml", "CODEOWNERS"
+$needsCommit = $false
+foreach ($file in $placeholderFiles) {
+    $content = Get-Content $file.FullName -Raw
+    if ($content -match 'YOUR_GITHUB_USERNAME|YOUR_USERNAME') {
+        $updated = $content -replace 'YOUR_GITHUB_USERNAME', $Owner -replace 'YOUR_USERNAME', $Owner
+        Set-Content $file.FullName -Value $updated -NoNewline
+        git add $file.FullName
+        $needsCommit = $true
     }
+}
+if ($needsCommit) {
+    git commit -m "chore: set GitHub owner placeholders to @$Owner"
+    if (-not $SkipPush) { git push origin main }
 }
 
 # --- Branch protection: main ---
