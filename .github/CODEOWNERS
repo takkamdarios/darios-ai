@@ -1,0 +1,7 @@
+# Default owners — update @YOUR_GITHUB_USERNAME after repo creation
+* @YOUR_GITHUB_USERNAME
+
+/backend/ @YOUR_GITHUB_USERNAME
+/desktop/ @YOUR_GITHUB_USERNAME
+/docker/ @YOUR_GITHUB_USERNAME
+/.github/ @YOUR_GITHUB_USERNAME

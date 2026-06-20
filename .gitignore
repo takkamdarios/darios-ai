@@ -1,0 +1,80 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+.venv/
+venv/
+env/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets/
+
+# IDE
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json.example
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Build outputs
+target/
+out/
+*.exe
+*.msi
+*.dmg
+*.AppImage
+
+# Logs & temp
+*.log
+logs/
+tmp/
+temp/
+.cache/
+
+# Docker volumes (local data)
+docker/data/
+postgres_data/
+redis_data/
+chroma_data/
+ollama_models/
+
+# Test & coverage
+.coverage
+htmlcov/
+.pytest_cache/
+coverage/
+*.lcov
+
+# Tauri
+desktop/src-tauri/target/
+
+# ML models (large files — use Git LFS or download scripts)
+models/*.bin
+models/*.gguf
+models/*.onnx
+!models/.gitkeep
+
+# User uploads & local memory
+uploads/
+memory/
+fog-memory/
